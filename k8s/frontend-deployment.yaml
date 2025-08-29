@@ -1,0 +1,24 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: fintrack-frontend
+spec:
+  replicas: 1
+  selector: { matchLabels: { app: fintrack-frontend } }
+  template:
+    metadata: { labels: { app: fintrack-frontend } }
+    spec:
+      containers:
+        - name: frontend
+          image: yourrepo/fintrack-frontend:latest
+          ports: [{ containerPort: 80 }]
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: fintrack-frontend
+spec:
+  selector: { app: fintrack-frontend }
+  ports:
+    - port: 80
+      targetPort: 80
